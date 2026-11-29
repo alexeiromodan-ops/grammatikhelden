@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "Grammatikhelden – Alexei Romodan",
+  "short_name": "Grammatikhelden",
+  "description": "Deutsch A1 & A2: 55 Grammatikthemen, 770 Aufgaben, Berlin-Abenteuer und 12 Hilfssprachen.",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101421",
+  "theme_color": "#171b30",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

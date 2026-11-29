@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#3d4a73"/>
+      <stop offset="1" stop-color="#14192d"/>
+    </radialGradient>
+    <linearGradient id="robe" x1="0" x2="1">
+      <stop offset="0" stop-color="#6e5bd0"/>
+      <stop offset="1" stop-color="#8e79e8"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="184" fill="none" stroke="#9b87da" stroke-width="3" opacity=".55"/>
+  <circle cx="256" cy="256" r="166" fill="none" stroke="#f5cb75" stroke-width="2" stroke-dasharray="4 12" opacity=".5"/>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M110 410L130 323 188 294 242 323 274 410Z" fill="url(#robe)" stroke="#d7cbff" stroke-width="5"/>
+    <path d="M120 206L186 96 242 206 225 292 138 292Z" fill="#8d79d0" stroke="#e8deff" stroke-width="5"/>
+    <path d="M105 212Q176 187 247 212" stroke="#f5cb75" stroke-width="14" fill="none"/>
+    <ellipse cx="182" cy="244" rx="42" ry="46" fill="#f0c399"/>
+    <path d="M140 241Q142 193 182 192Q220 191 223 236Q208 220 188 219Q171 203 150 215Q143 220 140 241Z" fill="#34284f"/>
+    <circle cx="168" cy="242" r="5" fill="#28213c"/>
+    <circle cx="196" cy="242" r="5" fill="#28213c"/>
+    <path d="M168 267Q182 276 196 267" stroke="#8c5d54" stroke-width="4" fill="none"/>
+    <path d="M142 266Q182 281 222 266L208 320 182 349 156 320Z" fill="#edf0fa"/>
+    <path d="M226 296Q273 278 313 306Q353 278 402 296L402 390Q355 377 313 406Q271 377 226 390Z" fill="#f5d69b" stroke="#a77b46" stroke-width="6"/>
+    <path d="M313 307V402M243 316Q272 309 297 327M243 338Q272 331 297 349M243 360Q272 353 297 371M328 327Q352 309 385 316M328 349Q352 331 385 338M328 371Q352 353 385 360" stroke="#aa865b" stroke-width="4" fill="none"/>
+    <path d="M330 119L341 147 369 158 341 169 330 197 319 169 291 158 319 147Z" fill="#f5cb75"/>
+    <path d="M398 210L405 226 421 233 405 240 398 256 391 240 375 233 391 226Z" fill="#f5cb75"/>
+    <path d="M279 218L284 230 296 235 284 240 279 252 274 240 262 235 274 230Z" fill="#f5cb75"/>
+  </g>
+</svg>
