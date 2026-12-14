@@ -1,13 +1,7 @@
-// Grammatikhelden PWA. Update VERSION for every release.
-const VERSION='v3.2.1';
-const PREFIX='grammatikhelden-'+self.registration.scope+'-';
-const CACHE=PREFIX+VERSION;
+// Grammatikhelden v3.3.0: cache only on explicit request.
+const VERSION='v3.3.0';const base=self.registration.scope;const PREFIX='grammatikhelden-'+base+'-';const CACHE=PREFIX+VERSION;
 const FILES=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable.png','./apple-touch-icon.png','./icon.svg'];
-const base=self.registration.scope;
-self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(FILES.map(path=>new Request(new URL(path,base),{cache:'reload'})));})()));
-self.addEventListener('activate',event=>event.waitUntil((async()=>{await Promise.all((await caches.keys()).filter(key=>key.startsWith(PREFIX)&&key!==CACHE).map(key=>caches.delete(key)));await self.clients.claim();})()));
-self.addEventListener('message',event=>{if(event.data&&event.data.type==='SKIP_WAITING')self.skipWaiting()});
-self.addEventListener('fetch',event=>{const req=event.request;const url=new URL(req.url);if(req.method!=='GET'||url.origin!==self.location.origin||!url.href.startsWith(base))return;
- if(req.mode==='navigate'){event.respondWith((async()=>{const cache=await caches.open(CACHE);return (await cache.match(new URL('./index.html',base)))||fetch(req);})());return}
- const asset=FILES.find(path=>new URL(path,base).href===url.href);if(asset)event.respondWith((async()=>{const cache=await caches.open(CACHE);return (await cache.match(req))||fetch(req)})());
-});
+self.addEventListener('install',()=>{});
+self.addEventListener('activate',event=>event.waitUntil((async()=>{await Promise.all((await caches.keys()).filter(k=>k.startsWith(PREFIX)&&k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim()})()));
+self.addEventListener('message',event=>{const type=event.data?.type;if(type==='SKIP_WAITING'){event.waitUntil(self.skipWaiting());return;}if(type==='ENABLE_OFFLINE'){event.waitUntil((async()=>{try{const existing=await caches.match(new URL('./index.html',base),{cacheName:CACHE});if(!existing){const cache=await caches.open(CACHE);await cache.addAll(FILES.map(path=>new Request(new URL(path,base),{cache:'reload'})))}event.ports[0]?.postMessage({ok:true})}catch(e){await caches.delete(CACHE);event.ports[0]?.postMessage({ok:false,error:String(e)})}})())}});
+self.addEventListener('fetch',event=>{const req=event.request,u=new URL(req.url);if(req.method!=='GET'||u.origin!==self.location.origin||!u.href.startsWith(base))return;const asset=FILES.find(p=>new URL(p,base).href===u.href);if(req.mode==='navigate'){event.respondWith((async()=>await caches.match(new URL('./index.html',base),{cacheName:CACHE})||fetch(req))());return}if(asset)event.respondWith((async()=>await caches.match(req,{cacheName:CACHE})||fetch(req))());});
